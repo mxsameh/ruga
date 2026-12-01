@@ -50,6 +50,7 @@ const showVariantImage = (variant) => {
   const $img = $gallery.querySelector(
     `img[data-media-id="${variant.featured_media.id}"]`,
   );
+  console.log("ss", $img);
   if (!$img) return;
 
   const $fig = $img.closest(".product_fig");
