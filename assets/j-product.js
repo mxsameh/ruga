@@ -1,4 +1,5 @@
 const $product_form = document.querySelector(".pf");
+const $gallery = document.querySelector(".product_gallery");
 const product_variants = product.variants;
 
 const getSelectedOptions = () => {
@@ -51,6 +52,19 @@ const formatPrice = (number) => {
   // Convert back to a number
   return formattedNumber;
 };
+
+const showVariantImage = (variant) => {
+  if (!variant || !variant.featured_media) return;
+
+  const $img = $gallery.querySelector(
+    `img[data-media-id="${variant.featured_media.id}"]`
+  );
+  if (!$img) return;
+
+  const $fig = $img.closest(".product_fig");
+  $gallery.scrollTo({ left: $fig.offsetLeft, behavior: "smooth" });
+};
+
 
 const updateProductInfo = (variant) => {
   const {  available, price, compare_at_price } = variant;
