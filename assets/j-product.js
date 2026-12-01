@@ -34,14 +34,7 @@ const updateUrl = (variantId) => {
   window.history.replaceState({}, "", url);
 };
 
-$product_form.addEventListener("change", () => {
-  const selectedOptions = getSelectedOptions();
-  const variant = getVariantByOptions(selectedOptions);
-  const x = $product_form.querySelector("#variant-id");
-  x.value = variant.id;
-  updateProductInfo(variant);
-  updateUrl(variant.id);
-});
+
 
 const formatPrice = (number) => {
   if (!number) return 0;
@@ -105,3 +98,16 @@ const updateProductInfo = (variant) => {
   }
   console.log("updated");
 };
+/**
+ * 
+ */
+
+$product_form.addEventListener("change", () => {
+  const selectedOptions = getSelectedOptions();
+  const variant = getVariantByOptions(selectedOptions);
+  const x = $product_form.querySelector("#variant-id");
+  x.value = variant.id;
+  updateProductInfo(variant);
+  updateUrl(variant.id);
+  showVariantImage(variant); // new
+});
