@@ -23,7 +23,7 @@ const areArraysEqual = (arr1, arr2) => {
 
 const getVariantByOptions = (options) => {
   const variant = product_variants.find((variant) =>
-    areArraysEqual(variant.options, options)
+    areArraysEqual(variant.options, options),
   );
   return variant;
 };
@@ -33,8 +33,6 @@ const updateUrl = (variantId) => {
   url.searchParams.set("variant", variantId);
   window.history.replaceState({}, "", url);
 };
-
-
 
 const formatPrice = (number) => {
   if (!number) return 0;
@@ -50,7 +48,7 @@ const showVariantImage = (variant) => {
   if (!variant || !variant.featured_media) return;
 
   const $img = $gallery.querySelector(
-    `img[data-media-id="${variant.featured_media.id}"]`
+    `img[data-media-id="${variant.featured_media.id}"]`,
   );
   if (!$img) return;
 
@@ -59,16 +57,15 @@ const showVariantImage = (variant) => {
   $fig.scrollIntoView({ behavior: "smooth", block: "start" });
 };
 
-
 const updateProductInfo = (variant) => {
-  const {  available, price, compare_at_price } = variant;
+  const { available, price, compare_at_price } = variant;
 
   // QUERY SELECTORS
   const $product_compare_price = document.querySelector(
-    ".product_price .compare-price span"
+    ".product_price .compare-price span",
   );
   const $product_current_price = document.querySelector(
-    ".product_price .current-price span"
+    ".product_price .current-price span",
   );
   const $product_atc = document.querySelector(".product_atc button");
   // const $product_image = document.querySelector(".product_image img");
@@ -99,7 +96,7 @@ const updateProductInfo = (variant) => {
   console.log("updated");
 };
 /**
- * 
+ * Event listener
  */
 
 $product_form.addEventListener("change", () => {
