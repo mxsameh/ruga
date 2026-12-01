@@ -62,7 +62,8 @@ const showVariantImage = (variant) => {
   if (!$img) return;
 
   const $fig = $img.closest(".product_fig");
-  $gallery.scrollTo({ left: $fig.offsetLeft, behavior: "smooth" });
+  // $gallery.scrollTo({ left: $fig.offsetLeft, behavior: "smooth" });
+  $fig.scrollIntoView({ behavior: "smooth", block: "start" });
 };
 
 
