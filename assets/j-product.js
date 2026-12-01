@@ -1,4 +1,5 @@
 const $product_form = document.querySelector(".pf");
+const $gallery = document.querySelector(".product_gallery");
 const product_variants = product.variants;
 
 const getSelectedOptions = () => {
@@ -22,7 +23,7 @@ const areArraysEqual = (arr1, arr2) => {
 
 const getVariantByOptions = (options) => {
   const variant = product_variants.find((variant) =>
-    areArraysEqual(variant.options, options)
+    areArraysEqual(variant.options, options),
   );
   return variant;
 };
@@ -32,15 +33,6 @@ const updateUrl = (variantId) => {
   url.searchParams.set("variant", variantId);
   window.history.replaceState({}, "", url);
 };
-
-$product_form.addEventListener("change", () => {
-  const selectedOptions = getSelectedOptions();
-  const variant = getVariantByOptions(selectedOptions);
-  const x = $product_form.querySelector("#variant-id");
-  x.value = variant.id;
-  updateProductInfo(variant);
-  updateUrl(variant.id);
-});
 
 const formatPrice = (number) => {
   if (!number) return 0;
@@ -52,15 +44,29 @@ const formatPrice = (number) => {
   return formattedNumber;
 };
 
+const showVariantImage = (variant) => {
+  if (!variant || !variant.featured_media) return;
+
+  const $img = $gallery.querySelector(
+    `img[data-media-id="${variant.featured_media.id}"]`,
+  );
+  // console.log("ss", $img);
+  if (!$img) return;
+
+  const $fig = $img.closest(".product_fig");
+  // $gallery.scrollTo({ left: $fig.offsetLeft, behavior: "smooth" });
+  $fig.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
 const updateProductInfo = (variant) => {
-  const {  available, price, compare_at_price } = variant;
+  const { available, price, compare_at_price } = variant;
 
   // QUERY SELECTORS
   const $product_compare_price = document.querySelector(
-    ".product_price .compare-price span"
+    ".product_price .compare-price span",
   );
   const $product_current_price = document.querySelector(
-    ".product_price .current-price span"
+    ".product_price .current-price span",
   );
   const $product_atc = document.querySelector(".product_atc button");
   // const $product_image = document.querySelector(".product_image img");
@@ -88,5 +94,18 @@ const updateProductInfo = (variant) => {
     $product_atc.classList.add("disabled");
     $product_atc.textContent = "Sold Out";
   }
-  console.log("updated");
+  // console.log("updated");
 };
+/**
+ * Event listener
+ */
+
+$product_form.addEventListener("change", () => {
+  const selectedOptions = getSelectedOptions();
+  const variant = getVariantByOptions(selectedOptions);
+  const x = $product_form.querySelector("#variant-id");
+  x.value = variant.id;
+  updateProductInfo(variant);
+  updateUrl(variant.id);
+  showVariantImage(variant); // new
+});
