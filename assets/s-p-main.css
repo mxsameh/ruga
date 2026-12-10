@@ -627,3 +627,55 @@
     margin-top: 48rem;
   }
 }
+
+/* New Arrivals: side-scrolling row on every screen */
+.s-shop--inline {
+  position: relative;
+}
+.s-shop--inline .hs-list,
+.s-shop--inline .hs-list[class] {
+  display: flex;
+  grid-template-columns: none;
+  max-width: none;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-inline: var(--p-i);
+  scroll-padding-inline: var(--p-i);
+  @media (width < 770px) {
+    gap: 14px;
+    padding-inline: 16px;
+    scroll-padding-inline: 16px;
+  }
+}
+.s-shop--inline .hs-card {
+  flex: 0 0 300px;
+  scroll-snap-align: start;
+  @media (width < 770px) {
+    flex: 0 0 68%;
+  }
+}
+.hs-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+  @media (width < 770px) {
+    display: none;
+  }
+}
+.hs-nav button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d9d9d9;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.hs-nav button:hover {
+  border-color: #000;
+}

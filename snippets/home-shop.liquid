@@ -43,8 +43,22 @@
     {%- endfor -%}
     {%- endfor -%}
   </ul>
+  {%- if heading == blank -%}
+  <div class="hs-nav">
+    <button type="button" data-hs-scroll="-1" aria-label="Scroll left">&larr;</button>
+    <button type="button" data-hs-scroll="1" aria-label="Scroll right">&rarr;</button>
+  </div>
+  {%- endif -%}
 </div>
 <script>
+  document.querySelectorAll(".s-shop").forEach(function (box) {
+    var list = box.querySelector(".hs-list");
+    box.querySelectorAll("[data-hs-scroll]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        list.scrollBy({ left: parseInt(b.dataset.hsScroll, 10) * (list.clientWidth * 0.8), behavior: "smooth" });
+      });
+    });
+  });
   document.querySelectorAll("[data-hs-card]").forEach(function (card) {
     var idInput = card.querySelector("[data-hs-id]");
     var img = card.querySelector("[data-hs-img]");
