@@ -1,7 +1,15 @@
+{%- liquid
+  assign option_key = option.name | downcase | strip
+  assign use_photos = false
+  if option_key == 'color' or option_key == 'colour'
+    assign use_photos = true
+  endif
+  assign option_index = option.position | minus: 1
+-%}
 <fieldset class="option">
   <div class="option_name">{{ option.name }}</div>
 
-  <div class="option_values">
+  <div class="option_values{% if use_photos %} has-photos{% endif %}">
     {% for value in option.values %}
       {% liquid
         assign current_variant = product.selected_or_first_available_variant
@@ -9,6 +17,16 @@
           assign selected = true
         else
           assign selected = false
+        endif
+
+        assign value_image = null
+        if use_photos
+          for v in product.variants
+            if v.options[option_index] == value and v.featured_media
+              assign value_image = v.featured_media.preview_image
+              break
+            endif
+          endfor
         endif
 
         assign swatch = value.swatch
@@ -22,7 +40,7 @@
         endif
       %}
 
-      <div class="value {% if swatch %}is-swatch{%else%}not-swatch{% endif %}">
+      <div class="value {% if value_image %}is-photo{% elsif swatch %}is-swatch{% else %}not-swatch{% endif %}">
         <input
           type="radio"
           name="{{ option.name }}"
@@ -35,7 +53,12 @@
         <label
           for="{{ option.name | handleize }}_{{ value | handleize }}"
         >
-          {% if swatch == null %}
+          {% if value_image %}
+            <span class="swatch-photo">
+              {{ value_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: value, width: 56, height: 56 }}
+            </span>
+            <span class="swatch-name">{{ value }}</span>
+          {% elsif swatch == null %}
             {{- value -}}
           {% else %}
             <span

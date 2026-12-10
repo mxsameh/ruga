@@ -109,3 +109,18 @@
     display: none;
   }
 }
+
+/* Description bullet list */
+.product_desc ul {
+  margin-top: 12rem;
+  padding-left: 18rem;
+  list-style: disc;
+  font-size: 16rem;
+  line-height: 150%;
+  @media (width < 770px) {
+    font-size: 14rem;
+  }
+}
+.product_desc li {
+  list-style: disc;
+}
