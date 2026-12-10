@@ -136,24 +136,3 @@ ADD TO CART BUTTON
   outline: 2px solid #000;
   outline-offset: 2px;
 }
-
-/* Add to cart always reachable on phones: fixed bar at the bottom */
-@media (width < 770px) {
-  .product_atc_ {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 40;
-    gap: 16px;
-    padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
-    background: #fff;
-    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
-  }
-  .product_atc_ .product_atc {
-    flex: 1;
-  }
-  .pf {
-    padding-bottom: 90px;
-  }
-}

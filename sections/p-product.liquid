@@ -29,11 +29,12 @@
           {{ product.title | upcase }}
         </h1>
 
+        {% render 'product-form' %}
+
         <div class="product_desc">
           {{ product.description }}
         </div>
 
-        {% render 'product-form' %}
       </div>
 
       <div class="product_data">

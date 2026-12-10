@@ -124,3 +124,14 @@
 .product_desc li {
   list-style: disc;
 }
+
+/* Form now sits above the description */
+.product_info .pf {
+  margin-top: 28rem;
+}
+.product_info .pf + .product_desc {
+  margin-top: 28rem;
+}
+.product_info .pf .option {
+  margin-bottom: 24rem;
+}
