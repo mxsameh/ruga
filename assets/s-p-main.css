@@ -433,3 +433,25 @@
 .s-ban img {
   height: 100%;
 }
+
+/* Anatomy 3D video (plays on its own, white background) */
+.s-anat--vid {
+  background: #fff;
+}
+.s-anat--vid h2 {
+  color: #000;
+}
+.anat-play {
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--p-i);
+  margin-top: 20rem;
+}
+.anat-play video {
+  display: block;
+  width: 100%;
+  max-width: 900rem;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  background: #fff;
+}

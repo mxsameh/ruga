@@ -216,6 +216,7 @@ const uspAM = () => {
 
 const vidA = () => {
   const video = document.getElementById("anat-video");
+  if (!video) return;
 
   video.play().then(() => {
     video.pause();

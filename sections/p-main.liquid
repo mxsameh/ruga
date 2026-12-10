@@ -135,7 +135,8 @@
     </ul>
   </section>
 
-  <section class="s-anat">
+  {%- assign anat_vid = section.settings.anat_video -%}
+  <section class="s-anat{% if anat_vid != blank %} s-anat--vid{% endif %}">
     <h2>
       <span class="y_">
         <span class="y">THE</span>
@@ -147,6 +148,22 @@
         <span class="y">OF RUGA</span>
       </span>
     </h2>
+    {%- if anat_vid != blank -%}
+      {%- assign anat_src = anat_vid.sources | where: "mime_type", "video/mp4" | sort: "width" | last -%}
+      <div class="anat-play">
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          {% if anat_vid.preview_image %}poster="{{ anat_vid.preview_image | image_url: width: 1080 }}"{% endif %}
+          aria-label="The anatomy of the Ruga Shell 35"
+        >
+          <source src="{{ anat_src.url }}" type="video/mp4">
+        </video>
+      </div>
+    {%- else -%}
     <div class="vid-w">
       <video
         id="anat-video"
@@ -157,6 +174,7 @@
         data-desktop-src="{{ 'anat.mp4' | asset_url }}"
       ></video>
     </div>
+    {%- endif -%}
   </section>
 
   <section class="s-usp">
@@ -206,6 +224,11 @@
     {
       "id": "m_video",
       "label": "Mobile Video",
+      "type": "video"
+    },
+    {
+      "id": "anat_video",
+      "label": "Anatomy video (replaces the scroll drawing)",
       "type": "video"
     },
     {
