@@ -1,0 +1,65 @@
+{%- comment -%} Homepage product cards with quick add to cart. Products come from the "Shop section products" setting. {%- endcomment -%}
+{%- if products != blank or more_products != blank -%}
+<div class="s-shop{% if heading == blank %} s-shop--inline{% endif %}">
+  {%- if heading != blank -%}<h2>{{ heading }}</h2>{%- endif -%}
+  <ul class="hs-list">
+    {%- for pass in (1..2) -%}
+    {%- if pass == 1 -%}{%- assign plist = products -%}{%- else -%}{%- assign plist = more_products -%}{%- endif -%}
+    {%- for product in plist -%}
+      {%- assign v = product.selected_or_first_available_variant -%}
+      {%- assign img = v.featured_media.preview_image | default: product.featured_image -%}
+      <li class="hs-card" data-hs-card>
+        <a class="hs-img" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+          {{ img | image_url: width: 600 | image_tag: loading: 'lazy', alt: product.title, data-hs-img: '' }}
+        </a>
+        <a class="hs-title" href="{{ product.url }}">{{ product.title }}</a>
+        <p class="hs-price">{{ v.price | money_without_currency | remove: '.00' }} {{ shop.currency }}</p>
+        {%- form 'product', product, class: 'hs-form' -%}
+          <input type="hidden" name="id" value="{{ v.id }}" data-hs-id>
+          <input type="hidden" name="quantity" value="1">
+          {%- unless product.has_only_default_variant -%}
+            <div class="hs-swatches" role="group" aria-label="Colour">
+              {%- for variant in product.variants -%}
+                {%- assign vimg = variant.featured_media.preview_image | default: product.featured_image -%}
+                <button
+                  type="button"
+                  class="hs-swatch{% if variant.id == v.id %} is-active{% endif %}"
+                  data-variant-id="{{ variant.id }}"
+                  data-img="{{ vimg | image_url: width: 600 }}"
+                  aria-label="{{ variant.title | escape }}"
+                  aria-pressed="{% if variant.id == v.id %}true{% else %}false{% endif %}"
+                  {% unless variant.available %}disabled{% endunless %}
+                >
+                  {{ vimg | image_url: width: 100 | image_tag: loading: 'lazy', alt: '' }}
+                </button>
+              {%- endfor -%}
+            </div>
+          {%- endunless -%}
+          <button type="submit" class="hs-atc" {% unless v.available %}disabled{% endunless %}>
+            {%- if v.available -%}Add to cart{%- else -%}Sold out{%- endif -%}
+          </button>
+        {%- endform -%}
+      </li>
+    {%- endfor -%}
+    {%- endfor -%}
+  </ul>
+</div>
+<script>
+  document.querySelectorAll("[data-hs-card]").forEach(function (card) {
+    var idInput = card.querySelector("[data-hs-id]");
+    var img = card.querySelector("[data-hs-img]");
+    card.querySelectorAll(".hs-swatch").forEach(function (sw) {
+      sw.addEventListener("click", function () {
+        card.querySelectorAll(".hs-swatch").forEach(function (o) {
+          o.classList.remove("is-active");
+          o.setAttribute("aria-pressed", "false");
+        });
+        sw.classList.add("is-active");
+        sw.setAttribute("aria-pressed", "true");
+        idInput.value = sw.dataset.variantId;
+        if (img && sw.dataset.img) { img.src = sw.dataset.img; img.removeAttribute("srcset"); }
+      });
+    });
+  });
+</script>
+{%- endif -%}

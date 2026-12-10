@@ -19,7 +19,13 @@
         "hosts_img": "shopify://shop_images/wovjfhvkg4tk4oytssfg.webp",
         "lower_banner_d": "shopify://shop_images/kuthnh4ffcxvhy7km3tb.webp",
         "lower_banner_m": "shopify://shop_images/mgb9c77rdm9lipznulwa.webp",
-        "anat_video": "shopify://files/videos/Ruga Shell 35 Anatomy final.mp4"
+        "anat_video": "shopify://files/videos/Ruga Shell 35 Anatomy final.mp4",
+        "shop_products": [
+          "cooler-red",
+          "cooler-green",
+          "cooler-blue"
+        ],
+        "shop_heading": "THE SHELL 35"
       }
     }
   },

@@ -34,7 +34,7 @@
       </span>
     </h2>
 
-    <div class="swiper_ m-o">
+    <div class="swiper_ m-o d-n" aria-hidden="true">
       <div class="swiper">
         <div class="swiper-wrapper">
           {% for product in collection.products %}
@@ -61,7 +61,7 @@
       </div>
     </div>
 
-    <ul>
+    <ul class="d-n" aria-hidden="true">
       {% for product in collection.products %}
         <li>
           <a class="cp" href="{{ product.url }}">
@@ -77,6 +77,8 @@
       {% endfor %}
     </ul>
   </section>
+    {% render 'home-shop', products: collection.products, heading: blank %}
+
 
   <section class="s-life">
     <ul>
@@ -191,6 +193,8 @@
     {%- endif -%}
   </section>
 
+  {% render 'home-shop', products: section.settings.shop_products, heading: section.settings.shop_heading %}
+
   <section class="s-usp">
     <ul>
       <li>
@@ -244,6 +248,18 @@
       "id": "anat_video",
       "label": "Anatomy video (replaces the scroll drawing)",
       "type": "video"
+    },
+    {
+      "id": "shop_heading",
+      "label": "Coolers heading (under the anatomy)",
+      "type": "text",
+      "default": "THE SHELL 35"
+    },
+    {
+      "id": "shop_products",
+      "label": "Coolers shown under the anatomy (with Add to cart)",
+      "type": "product_list",
+      "limit": 12
     },
     {
       "id": "campers_img",
