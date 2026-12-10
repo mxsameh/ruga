@@ -136,3 +136,49 @@ ADD TO CART BUTTON
   outline: 2px solid #000;
   outline-offset: 2px;
 }
+
+/* Price | quantity | Add to cart row, inside a border */
+.product_atc_ {
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+}
+.product_qty {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+}
+.product_qty button {
+  width: 34px;
+  height: 40px;
+  font-size: 18px;
+  line-height: 1;
+  background: none;
+  cursor: pointer;
+}
+.product_qty input {
+  width: 30px;
+  height: 40px;
+  text-align: center;
+  font-size: 14px;
+  border: 0;
+  background: none;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.product_qty input::-webkit-outer-spin-button,
+.product_qty input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.product_atc_ .product_atc {
+  flex: 1;
+}
+@media (width < 770px) {
+  .product_atc_ .product_atc button {
+    padding-inline: 12px;
+  }
+}

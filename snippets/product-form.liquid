@@ -36,6 +36,12 @@
       </div>
     </div>
 
+    <div class="product_qty">
+      <button type="button" data-qty-step="-1" aria-label="Decrease quantity">&minus;</button>
+      <input type="number" name="quantity" value="1" min="1" max="99" inputmode="numeric" aria-label="Quantity">
+      <button type="button" data-qty-step="1" aria-label="Increase quantity">+</button>
+    </div>
+
     <div class="product_atc">
       {% if available %}
         <button
@@ -55,3 +61,14 @@
     </div>
   </div>
 {% endform %}
+<script>
+  document.querySelectorAll(".product_qty").forEach(function (box) {
+    var input = box.querySelector("input");
+    box.querySelectorAll("[data-qty-step]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var v = (parseInt(input.value, 10) || 1) + parseInt(b.dataset.qtyStep, 10);
+        input.value = Math.min(99, Math.max(1, v));
+      });
+    });
+  });
+</script>
