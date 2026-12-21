@@ -679,3 +679,70 @@
 .hs-nav button:hover {
   border-color: #000;
 }
+
+/* Homepage cards: add to cart on hover (desktop), plus icon (mobile) */
+.hs-card {
+  position: relative;
+}
+.hs-atc-ic {
+  display: none;
+}
+@media (width >= 770px) and (hover: hover) {
+  /* Keeps its place under the colours, so cards never change height */
+  .hs-atc {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .hs-card:hover .hs-atc,
+  .hs-card:has(:focus-visible) .hs-atc {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+@media (width < 770px) {
+  .hs-atc {
+    position: absolute;
+    z-index: 2;
+    top: 10px;
+    right: 10px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  .hs-atc-ic {
+    display: block;
+    width: 18px;
+  }
+  .hs-atc-ic svg {
+    display: block;
+  }
+  .hs-atc:not(:disabled) .hs-atc-txt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .hs-atc:disabled {
+    width: auto;
+    height: auto;
+    padding: 6px 10px;
+    font-size: 11px;
+    border-radius: 20px;
+  }
+}
+.hs-atc:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hs-atc {
+    transition: none;
+  }
+}

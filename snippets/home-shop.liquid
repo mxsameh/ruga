@@ -36,7 +36,8 @@
             </div>
           {%- endunless -%}
           <button type="submit" class="hs-atc" {% unless v.available %}disabled{% endunless %}>
-            {%- if v.available -%}Add to cart{%- else -%}Sold out{%- endif -%}
+            <span class="hs-atc-txt">{%- if v.available -%}Add to cart{%- else -%}Sold out{%- endif -%}</span>
+            {%- if v.available -%}<span class="hs-atc-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 2v16M2 10h16"/></svg></span>{%- endif -%}
           </button>
         {%- endform -%}
       </li>
