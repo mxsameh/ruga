@@ -1,12 +1,31 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
-    "sections":{
-        "product": {
-            "type": "p-product",
-            "settings": {
-            }
-        }
-    },
-    "order": [
-        "product"
-    ]
+  "sections": {
+    "product": {
+      "type": "p-product",
+      "settings": {
+        "bundles": ["the-rise-trio", "the-roam-trio", "the-hatch-trio", "the-treck-trio"],
+        "bundles_heading": "BETTER AS A SET",
+        "bundles_subheading": "SHOP THE BUNDLE · SAVE 20%",
+        "bundle_button": "Add bundle to cart",
+        "more_heading": "MORE RUGA BUNDLES",
+        "card_button": "Add to cart",
+        "strip_prefix": "Part of",
+        "strip_line": "All three colours for",
+        "strip_link": "View bundle",
+        "save_label": "Save",
+        "was_label": "Bought separately:",
+        "inside_label": "What's inside"
+      }
+    }
+  },
+  "order": ["product"]
 }

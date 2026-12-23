@@ -1,0 +1,26 @@
+{%- comment -%}
+  "Part of the trio" strip under Add to cart. Shows when the product's "Bundle" metafield (custom.bundle) points to a live bundle.
+  Accepts: product, s (the product section's settings)
+{%- endcomment -%}
+{%- assign bundle = product.metafields.custom.bundle.value -%}
+{%- if bundle != blank -%}
+  {%- assign separately = product.price | times: 3 -%}
+  {%- assign trio_of = bundle.metafields.custom.trio_of.value -%}
+  {%- if trio_of != blank -%}{%- assign separately = trio_of.price | times: 3 -%}{%- endif -%}
+  {%- assign save = separately | minus: bundle.price -%}
+  {{ 's-product-bundles.css' | asset_url | stylesheet_tag }}
+  <a class="pb-strip" href="#bundles">
+    {%- if bundle.featured_image -%}
+      {{ bundle.featured_image | image_url: width: 300 | image_tag: alt: '', loading: 'lazy' }}
+    {%- endif -%}
+    <span class="pb-strip_txt">
+      <span class="pb-strip_t">{{ s.strip_prefix }} {{ bundle.title }}</span>
+      <span class="pb-strip_s">
+        {{- s.strip_line }} {{ bundle.price | money_without_currency | remove: '.00' }} {{ shop.currency }}.
+        {%- if save > 0 %} {{ s.save_label }} {{ save | money_without_currency | remove: '.00' }} {{ shop.currency }}.{% endif -%}
+      </span>
+    </span>
+    <span class="pb-strip_l">{{ s.strip_link }}</span>
+    <svg class="pb-strip_a" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg>
+  </a>
+{%- endif -%}

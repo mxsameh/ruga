@@ -1,0 +1,93 @@
+{%- comment -%}
+  "Better as a set" (this product's own trio) and "More bundles" on the product page.
+  The featured trio comes from the product's "Bundle" metafield (custom.bundle).
+  The other trios come from the product section's "Bundles" setting.
+  Accepts: product, s (the product section's settings)
+{%- endcomment -%}
+{%- assign featured = product.metafields.custom.bundle.value -%}
+{%- capture more_cards -%}
+  {%- for b in s.bundles -%}
+    {%- if b.id == product.id -%}{%- continue -%}{%- endif -%}
+    {%- if featured != blank and b.id == featured.id -%}{%- continue -%}{%- endif -%}
+    {%- assign bv = b.selected_or_first_available_variant -%}
+    {%- assign b_of = b.metafields.custom.trio_of.value -%}
+    {%- assign b_sep = 0 -%}
+    {%- if b_of != blank -%}{%- assign b_sep = b_of.price | times: 3 -%}{%- endif -%}
+    <li class="pb_card">
+      <a class="pb_card-img" href="{{ b.url }}" tabindex="-1" aria-hidden="true">
+        {{ b.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', alt: b.title }}
+      </a>
+      <a class="pb_card-t" href="{{ b.url }}">{{ b.title }}</a>
+      <p class="pb_card-p">
+        <span>{{ bv.price | money_without_currency | remove: '.00' }} {{ shop.currency }}</span>
+        {%- if b_sep > bv.price -%}
+          <s class="pb_cmp"><span class="d-n">{{ s.was_label }} </span>{{ b_sep | money_without_currency | remove: '.00' }} {{ shop.currency }}</s>
+        {%- endif -%}
+      </p>
+      {%- form 'product', b, class: 'pb_card-form' -%}
+        <input type="hidden" name="id" value="{{ bv.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="pb_card-atc" aria-label="{{ s.card_button | escape }}: {{ b.title | escape }}" {% unless bv.available %}disabled{% endunless %}>
+          <span class="pb_card-txt">{%- if bv.available -%}{{ s.card_button }}{%- else -%}Sold out{%- endif -%}</span>
+          {%- if bv.available -%}<span class="pb_card-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 2v16M2 10h16"/></svg></span>{%- endif -%}
+        </button>
+      {%- endform -%}
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign more_cards = more_cards | strip -%}
+{%- if featured != blank or more_cards != blank -%}
+  {{ 's-product-bundles.css' | asset_url | stylesheet_tag }}
+  <section id="bundles" class="pb" aria-labelledby="pb-heading">
+    {%- if featured != blank -%}
+      {%- assign fv = featured.selected_or_first_available_variant -%}
+      {%- assign separately = product.price | times: 3 -%}
+      {%- assign f_of = featured.metafields.custom.trio_of.value -%}
+      {%- if f_of != blank -%}{%- assign separately = f_of.price | times: 3 -%}{%- endif -%}
+      {%- assign save = separately | minus: fv.price -%}
+      <h2 id="pb-heading" class="pb_h">{{ s.bundles_heading }}</h2>
+      {%- if s.bundles_subheading != blank -%}<p class="pb_sub">{{ s.bundles_subheading }}</p>{%- endif -%}
+      <div class="pb_feat">
+        <a class="pb_feat-img" href="{{ featured.url }}" tabindex="-1" aria-hidden="true">
+          {{ featured.featured_image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: featured.title }}
+        </a>
+        <div class="pb_feat-info">
+          {%- if save > 0 -%}
+            <span class="pb_badge">{{ s.save_label }} {{ save | money_without_currency | remove: '.00' }} {{ shop.currency }}</span>
+          {%- endif -%}
+          <h3 class="pb_title">{{ featured.title }}</h3>
+          {%- if featured.description != blank -%}
+            <p class="pb_desc">{{ featured.description | strip_html | truncatewords: 40 }}</p>
+          {%- endif -%}
+          {%- unless product.has_only_default_variant -%}
+            <ul class="pb_colours" role="list" aria-label="{{ s.inside_label | escape }}">
+              {%- for v in product.variants -%}
+                {%- assign vimg = v.featured_media.preview_image | default: product.featured_image -%}
+                <li class="pb_colour">{{ vimg | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}{{ v.title }}</li>
+              {%- endfor -%}
+            </ul>
+          {%- endunless -%}
+          <p class="pb_price">
+            <span>{{ fv.price | money_without_currency | remove: '.00' }} {{ shop.currency }}</span>
+            {%- if separately > fv.price -%}
+              <s class="pb_cmp"><span class="d-n">{{ s.was_label }} </span>{{ separately | money_without_currency | remove: '.00' }} {{ shop.currency }}</s>
+            {%- endif -%}
+          </p>
+          {%- form 'product', featured, class: 'pb_form' -%}
+            <input type="hidden" name="id" value="{{ fv.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="pb_btn" {% unless fv.available %}disabled{% endunless %}>
+              {%- if fv.available -%}{{ s.bundle_button }}{%- else -%}Sold out{%- endif -%}
+            </button>
+          {%- endform -%}
+        </div>
+      </div>
+    {%- endif -%}
+    {%- if more_cards != blank -%}
+      <div class="pb_more">
+        <h2 {% if featured == blank %}id="pb-heading" {% endif %}class="pb_more-h">{{ s.more_heading }}</h2>
+        <ul class="pb_list" role="list">{{ more_cards }}</ul>
+      </div>
+    {%- endif -%}
+  </section>
+{%- endif -%}
