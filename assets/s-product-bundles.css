@@ -410,3 +410,36 @@
   width: 18px;
   height: 18px;
 }
+/* "Better as a set" heading and its line start on the left, in line with the cards */
+.pb_h,
+.pb_sub {
+  max-width: 1240rem;
+  margin-inline: auto;
+  text-align: left;
+}
+/* "Shop Ruga bundles" in the same heading font as "Better as a set" */
+.pb_more-h {
+  font-family: "t";
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+/* Both headings the same size */
+.pb_h,
+.pb_more-h {
+  font-size: 56rem;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+.pb_more-h {
+  margin-bottom: 28rem;
+}
+@media (width < 770px) {
+  .pb_h,
+  .pb_more-h {
+    font-size: 24rem;
+    white-space: nowrap;
+  }
+  .pb_more-h {
+    margin-bottom: 18rem;
+  }
+}
